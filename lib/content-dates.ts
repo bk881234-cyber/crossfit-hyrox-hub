@@ -8,11 +8,11 @@ export const CONTENT_DATES: Record<string, string> = {
   '/calculator': '2026-11-24',
   '/calculator/1rm': '2026-10-15',
   '/timer': '2026-11-24',
-  '/wod': '2026-11-24',
+  '/wod': '2026-12-01',
   '/wod/log': '2026-10-14',
   '/movements': '2026-10-20',
   '/map': '2026-11-24',
-  '/competitions': '2026-11-24',
+  '/competitions': '2026-12-01',
   '/about': '2026-10-14',
 }
 

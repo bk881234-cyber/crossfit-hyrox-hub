@@ -75,7 +75,7 @@ type AnyComp = MajorComp | RegisteredComp
 const HARDCODED_COMPS: MajorComp[] = [
   {
     id: 'zonex', name: '존엑스 (ZoneX)', nameEn: 'ZoneX',
-    badge: '26/27 겨울 시즌', badgeEn: '26/27 Winter Season',
+    badge: '시즌 개막 · 26/27 겨울', badgeEn: 'Now Active · 26/27 Winter',
     scale: '1:1 매치메이킹 피트니스 리그 · 컴바인(선발전) 및 넘버링 본선',
     scaleEn: '1:1 matchmaking fitness league · Combine qualifiers & numbering main event',
     period: '2026년 12월 ~ 2027년 2월 (SEASON 02)',

@@ -12,8 +12,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       ? 'WOD Library — Search CrossFit Named & Open WODs | FITTERS STUDIO'
       : 'WOD 라이브러리 | 크로스핏 Named WOD·Open WOD 검색 — FITTERS STUDIO',
     description: isEn
-      ? `Search ${WODS.length} CrossFit WODs free — Girl WODs (Fran, Murph...), Hero WODs, and the full CrossFit Open 2017–2025, filterable by category and equipment.`
-      : `Girl WOD(Fran, Murph 등), Hero WOD, CrossFit Open 2017~2025 전체 WOD를 검색·필터링. 총 ${WODS.length}개의 크로스핏 WOD 데이터베이스. 카테고리별·장비별 무료 검색과 스케일링 가이드까지 한 번에.`,
+      ? `Search ${WODS.length} CrossFit WODs free — Girl WODs (Fran, Murph...), Hero WODs, and the full CrossFit Open 2017–2026, filterable by category and equipment.`
+      : `Girl WOD(Fran, Murph 등), Hero WOD, CrossFit Open 2017~2026 전체 WOD를 검색·필터링. 총 ${WODS.length}개의 크로스핏 WOD 데이터베이스. 카테고리별·장비별 무료 검색과 스케일링 가이드까지 한 번에.`,
     keywords: isEn
       ? ['wod library', 'crossfit wod list', 'crossfit open wod', 'girl wod', 'hero wod', 'fran wod', 'murph wod', 'wod database', 'named crossfit workouts']
       : [
@@ -33,8 +33,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
         ? 'WOD Library — Search All Named & Open WODs | FITTERS STUDIO'
         : 'WOD 라이브러리 — 크로스핏 Named·Open WOD 전체 검색 | FITTERS STUDIO',
       description: isEn
-        ? `Free search across ${WODS.length} Girl, Hero, and Open WODs, including the full 2017–2025 CrossFit Open.`
-        : `Girl·Hero·Open WOD ${WODS.length}개 무료 검색. 2017~2025 CrossFit Open 전체 수록.`,
+        ? `Free search across ${WODS.length} Girl, Hero, and Open WODs, including the full 2017–2026 CrossFit Open.`
+        : `Girl·Hero·Open WOD ${WODS.length}개 무료 검색. 2017~2026 CrossFit Open 전체 수록.`,
       url: `https://www.fittersstudio.com/${locale}/wod`,
       images: [{ url: '/OG_img.png', width: 1200, height: 630 }],
     },
@@ -52,7 +52,7 @@ export default function WodLayout({ children, params: { locale } }: { children: 
             '@context': 'https://schema.org',
             '@type': 'Dataset',
             name: isEn ? 'CrossFit WOD Library — FITTERS STUDIO' : 'CrossFit WOD 라이브러리 — FITTERS STUDIO',
-            description: isEn ? 'Database of Girl WODs, Hero WODs and CrossFit Open workouts from 2017 to 2025.' : 'Girl WOD, Hero WOD, CrossFit Open 2017~2025 WOD 데이터베이스.',
+            description: isEn ? 'Database of Girl WODs, Hero WODs and CrossFit Open workouts from 2017 to 2026.' : 'Girl WOD, Hero WOD, CrossFit Open 2017~2026 WOD 데이터베이스.',
             url: `https://www.fittersstudio.com/${locale}/wod`,
             creator: {
               '@type': 'Organization',
