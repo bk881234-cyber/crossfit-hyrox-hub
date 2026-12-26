@@ -758,10 +758,12 @@ export default function MapPage() {
             <h3 className="text-white font-black text-lg mb-1">{t('noBoxTitle')}</h3>
             <p className="text-rx-muted text-sm mb-4">{t('noBoxDesc')}</p>
             <button
-              onClick={() => setShowAddModal(true)}
-              className="btn-primary px-6 py-2.5 rounded-xl text-sm"
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="px-6 py-2.5 rounded-xl bg-rx-card border border-rx-border text-rx-muted text-sm font-bold cursor-not-allowed opacity-75"
             >
-              {t('registerBtn')}
+              {t('registerComingSoon')}
             </button>
           </section>
         </div>

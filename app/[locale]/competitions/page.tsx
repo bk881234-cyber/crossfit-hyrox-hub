@@ -453,13 +453,12 @@ export default function CompetitionsPage() {
             <div className="flex items-center justify-between mb-4">
               <p className="text-rx-muted text-sm">{t('majorCount', { count: allComps.length })}</p>
               <button
-                onClick={() => setShowCompModal(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg gradient-bg text-white text-xs font-bold hover:opacity-90 transition-opacity"
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rx-surface border border-rx-border text-rx-muted text-xs font-bold cursor-not-allowed opacity-75"
               >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
-                </svg>
-                {t('majorRegisterBtn')}
+                {t('majorRegisterComingSoon')}
               </button>
             </div>
 

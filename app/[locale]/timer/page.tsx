@@ -494,11 +494,6 @@ export default function TimerPage() {
     <div className={`min-h-screen bg-rx-bg transition-colors duration-500`}>
       {!isFullscreen && <Header />}
       <main className="pt-20 pb-24 md:pb-10 px-4 max-w-[640px] mx-auto">
-        {/* AdSense top */}
-        <div className="hidden mt-4 mb-4 w-full h-16 bg-rx-surface border border-rx-border rounded-lg flex items-center justify-center">
-          <span className="text-rx-muted text-xs">{isEn ? 'Ad space (AdSense)' : '광고 영역 (AdSense)'}</span>
-        </div>
-
         {!isFullscreen && <h1 className="section-title">{t('title')}</h1>}
         {!isFullscreen && <p className="section-sub">{t('subtitle')}</p>}
 

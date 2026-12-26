@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
+import { Link } from '@/navigation'
 import Header from '@/components/layout/Header'
 import MobileNav from '@/components/layout/MobileNav'
 import GuideSection from '@/components/layout/GuideSection'
@@ -83,11 +84,6 @@ export default function CalculatorPage() {
     <div className="min-h-screen bg-rx-bg">
       <Header />
       <main className="pt-20 pb-24 md:pb-10 px-4 max-w-[640px] mx-auto">
-        {/* AdSense Placeholder */}
-        <div className="hidden mt-4 mb-4 w-full h-16 bg-rx-surface border border-rx-border rounded-lg flex items-center justify-center">
-          <span className="text-rx-muted text-xs">{isEn ? 'Ad space (AdSense)' : '광고 영역 (AdSense)'}</span>
-        </div>
-
         <h1 className="section-title mt-2">{t('title')}</h1>
         <p className="section-sub">{t('subtitle')}</p>
 
@@ -279,16 +275,13 @@ export default function CalculatorPage() {
               ? t('equipDumbbellDesc')
               : t('equipBodyweightDesc')}
           </p>
-          <div className="hidden mt-3 h-12 bg-rx-card border border-rx-border rounded-lg flex items-center justify-center">
-            <span className="text-rx-muted text-xs">{isEn ? 'Affiliate ad space' : '제휴 광고 영역 (Affiliate)'}</span>
-          </div>
         </div>
         {/* AdSense (1RM 계산 결과 하단) */}
         <AdBanner slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_CALC} className="mt-6" />
 
         {/* Strength Hub CTA */}
-        <a
-          href="calculator/1rm"
+        <Link
+          href="/calculator/1rm"
           className="flex items-center justify-between gap-3 mt-6 p-4 rounded-2xl group"
           style={{
             background: 'linear-gradient(135deg, rgba(232,50,26,0.10), rgba(255,45,139,0.10))',
@@ -306,7 +299,7 @@ export default function CalculatorPage() {
             className="text-rx-muted group-hover:text-white group-hover:translate-x-1 transition-all flex-shrink-0">
             <path d="M5 12h14M12 5l7 7-7 7" />
           </svg>
-        </a>
+        </Link>
       </main>
       <GuideSection {...CALCULATOR_GUIDE[isEn ? 'en' : 'ko']} />
       <MobileNav />

@@ -98,11 +98,6 @@ export default function WODPage() {
     <div className="min-h-screen bg-rx-bg">
       <Header />
       <main className="pt-20 pb-24 md:pb-10 px-4 max-w-[992px] mx-auto">
-        {/* AdSense top */}
-        <div className="hidden mt-4 mb-6 w-full h-16 bg-rx-surface border border-rx-border rounded-lg flex items-center justify-center">
-          <span className="text-rx-muted text-xs">{locale === 'en' ? 'Ad space (AdSense)' : '광고 영역 (AdSense)'}</span>
-        </div>
-
         <div className="mb-6">
           <h1 className="text-4xl font-black text-white mb-1">{t('title')}</h1>
           <p className="text-rx-muted text-sm">{t('subtitle', { count: WODS.length })}</p>
@@ -235,12 +230,6 @@ export default function WODPage() {
                   {wod.timeTarget.split('(')[0].trim()}
                 </div>
             </Link>
-              {/* AdSense between rows */}
-              {(index + 1) % 9 === 0 && index < filtered.length - 1 && (
-                <div key={`ad-${index}`} className="hidden sm:col-span-2 lg:col-span-3 w-full h-16 bg-rx-surface border border-rx-border rounded-lg flex items-center justify-center">
-                  <span className="text-rx-muted text-xs">{locale === 'en' ? 'Ad space (AdSense)' : '광고 영역 (AdSense)'}</span>
-                </div>
-              )}
             </React.Fragment>
           ))}
         </div>
