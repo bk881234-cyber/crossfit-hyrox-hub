@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import Header from '@/components/layout/Header'
 import MobileNav from '@/components/layout/MobileNav'
 import {
@@ -153,7 +153,7 @@ export default function MovementDetailPage({ params }: Props) {
       <main className="pt-20 pb-24 md:pb-10 px-4 max-w-[992px] mx-auto">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-rx-muted mb-4" aria-label="breadcrumb">
-          <Link href="../movements" className="hover:text-white transition-colors">{ui.guide}</Link>
+          <Link href="/movements" className="hover:text-white transition-colors">{ui.guide}</Link>
           <span>/</span>
           <span className="text-white">{movement.nameEn}</span>
         </nav>
@@ -298,7 +298,7 @@ export default function MovementDetailPage({ params }: Props) {
               {relatedWods.map((w) => (
                 <Link
                   key={w.id}
-                  href={`../wod/${w.id}`}
+                  href={`/wod/${w.id}`}
                   className="tool-card group flex items-center justify-between hover:border-rx-red/60 transition-colors py-3 px-5"
                 >
                   <div>
@@ -332,7 +332,7 @@ export default function MovementDetailPage({ params }: Props) {
               {categoryMovements.map((m) => (
                 <Link
                   key={m.slug}
-                  href={m.slug}
+                  href={`/movements/${m.slug}`}
                   className="tool-card group flex items-center justify-between hover:border-rx-red/60 transition-colors py-3 px-5"
                 >
                   <div>
@@ -360,7 +360,7 @@ export default function MovementDetailPage({ params }: Props) {
 
         {/* Back link */}
         <Link
-          href="../movements"
+          href="/movements"
           className="inline-flex items-center gap-2 text-rx-muted hover:text-white transition-colors text-sm"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">

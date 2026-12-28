@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import Header from '@/components/layout/Header'
 import MobileNav from '@/components/layout/MobileNav'
+import GuideSection from '@/components/layout/GuideSection'
+import { MOVEMENTS_GUIDE } from '@/lib/guide-content'
 import { MOVEMENTS, type MovementCategory } from '@/lib/movements-data'
 import { WODS } from '@/lib/wod-data'
 import { localizeMovement, DIFFICULTY_LABELS_EN } from '@/lib/movements-data-en'
@@ -18,8 +20,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       ? 'Pull-ups, deadlifts, double-unders, and more — technical standards, common faults, and scaling options for 15 essential CrossFit movements, from beginner to RX.'
       : '풀업, 데드리프트, 더블언더 등 크로스핏 필수 동작 15가지의 기술 기준, 일반적 실수, 스케일링 방법을 상세히 설명합니다. 초보자부터 RX 선수까지 모든 레벨을 위한 완전한 무브먼트 가이드. 단계별 수행 방법과 영문 가이드도 제공합니다.',
     keywords: isEn
-      ? ['crossfit movements', 'crossfit exercise guide', 'pull up technique', 'deadlift form', 'crossfit scaling', 'crossfit movement standards']
-      : undefined,
+      ? ['crossfit movements', 'crossfit exercise guide', 'pull up technique', 'deadlift form', 'crossfit scaling guide', 'crossfit movement standards', 'double under tips']
+      : ['크로스핏 동작', '크로스핏 무브먼트 가이드', '풀업 자세', '데드리프트 자세', '더블언더 방법', '크로스핏 스케일링', '크로스핏 초보 동작'],
     openGraph: {
       title: isEn ? 'FITTERS STUDIO — Complete CrossFit Movement Guide' : 'FITTERS STUDIO — 크로스핏 동작 완전 가이드',
       description: isEn
@@ -109,7 +111,7 @@ export default async function MovementsIndexPage({ params: { locale } }: { param
                 {movements.map((m) => (
                   <Link
                     key={m.slug}
-                    href={`movements/${m.slug}`}
+                    href={`/movements/${m.slug}`}
                     className="tool-card group p-6 flex flex-col gap-3 hover:border-rx-red/60 transition-colors"
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -169,7 +171,7 @@ export default async function MovementsIndexPage({ params: { locale } }: { param
             {t('ctaDesc', { count: WODS.length })}
           </p>
           <Link
-            href="wod"
+            href="/wod"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-primary text-sm font-bold"
           >
             {t('ctaBtn')}
@@ -179,6 +181,7 @@ export default async function MovementsIndexPage({ params: { locale } }: { param
           </Link>
         </div>
       </main>
+      <GuideSection {...MOVEMENTS_GUIDE[isEn ? 'en' : 'ko']} />
       <MobileNav />
     </div>
   )

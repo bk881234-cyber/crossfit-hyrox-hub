@@ -73,6 +73,14 @@ export const CALCULATOR_GUIDE: Record<Loc, { title: string; blocks: GuideBlock[]
           '대부분의 근력 프로그램은 1RM의 퍼센트로 무게를 정합니다. 기술 연습과 고반복은 60~70%, 3~6회 근력 세트는 75~85%, 무거운 싱글은 90% 이상이 일반적입니다. WOD 라이브러리와 함께 쓰면 벤치마크 WOD의 RX 중량과 스케일링을 정하는 데 도움이 됩니다.',
         ],
       },
+      {
+        heading: '자주 묻는 질문 (FAQ)',
+        items: [
+          '원알엠(1RM) 계산기는 얼마나 정확한가요? 2~6회 반복 기록으로 추정한 값은 실제 1RM과 보통 2~5% 이내로 비슷합니다. 10회를 넘어가면 순수 근력보다 근지구력 영향이 커지므로 참고용으로 보세요.',
+          '크로스핏에서는 kg과 lb 중 어떤 단위를 쓰나요? 국내 박스도 바벨·플레이트가 lb 기준인 경우가 많습니다. 상단에서 kg/lb를 전환하면 반대 단위 변환값이 함께 표시되어 PR 계산기로 바로 활용할 수 있습니다.',
+          '어떤 종목에 쓰면 좋나요? 백 스쿼트, 데드리프트, 벤치프레스, 오버헤드 프레스, 클린, 스내치 같은 주요 바벨 리프트의 훈련 중량 산출에 가장 잘 맞습니다.',
+        ],
+      },
     ],
   },
 }
@@ -148,6 +156,14 @@ export const TIMER_GUIDE: Record<Loc, { title: string; blocks: GuideBlock[] }> =
           '시작 전 10초 카운트다운으로 준비 자세를 잡을 수 있습니다.',
           '마지막 몇 초와 새 라운드마다 소리로 알려줍니다.',
           '대부분의 모바일 브라우저에서 화면이 꺼지지 않도록 유지합니다.',
+        ],
+      },
+      {
+        heading: '자주 묻는 질문 (FAQ) — EMOM · AMRAP · 타바타 타이머',
+        items: [
+          '온라인 EMOM 타이머는 어떻게 쓰나요? EMOM 모드를 선택하고 1분 간격과 총 라운드 수를 지정하면 매 분 시작마다 알림음이 울려 별도 시계를 보지 않고도 휴식과 시작 타이밍을 맞출 수 있습니다.',
+          'AMRAP 타이머는 보통 몇 분으로 설정하나요? 크로스핏 벤치마크에서는 10분, 12분, 15분, 20분(Cindy 등)을 가장 많이 씁니다. 프리셋이나 직접 입력으로 바로 시작할 수 있습니다.',
+          '타바타나 HYROX 인터벌 훈련에도 쓸 수 있나요? 네. 기본 타바타(20초 운동 / 10초 휴식 × 8라운드)는 물론 Interval 모드에서 러닝·스테이션 비율을 자유롭게 설정할 수 있습니다.',
         ],
       },
     ],
@@ -289,9 +305,9 @@ export const COMPETITIONS_GUIDE: Record<Loc, { title: string; blocks: GuideBlock
         ],
       },
       {
-        heading: 'CrossFit Open 2027 & international events',
+        heading: 'CrossFit Open 2027, Quarterfinals & Games',
         paragraphs: [
-          'Alongside the HYROX schedule, you can follow the 2027 CrossFit Open (registration opens January 7; weekly workouts 27.1–27.3 starting February 18) and major invitational competitions. New for 2027, CrossFit introduces the 2-person Open Pairs division.',
+          'Alongside the HYROX schedule, you can follow the 2027 CrossFit season: the CrossFit Open (registration opens January 7; workouts 27.1–27.3 starting February 17, plus the new 2-person Open Pairs division), Quarterfinals (March 15–22), and the 2027 CrossFit Games in Pamplona, Spain (July 29–August 1), alongside major invitationals like Wodapalooza.',
         ],
       },
       {
@@ -312,15 +328,72 @@ export const COMPETITIONS_GUIDE: Record<Loc, { title: string; blocks: GuideBlock
         ],
       },
       {
-        heading: '2027 크로스핏 오픈 & 해외 메이저 대회',
+        heading: '2027 크로스핏 오픈 · 쿼터파이널 · 게임즈',
         paragraphs: [
-          '매년 전 세계 크로스피터가 함께 참여하는 CrossFit Open(2027 시즌 1월 7일 등록 시작, 2월 18일 27.1 공개)과 로그 인비테이셔널 등 공식 일정이 확인된 해외 대회를 함께 안내합니다.',
+          '전 세계 크로스피터가 참여하는 2027 CrossFit Open(1월 7일 등록 시작, 2월 17일(한국 18일 새벽) 27.1 공개, 2인조 Open Pairs 신설)부터 쿼터파이널(3월 15~22일), 역사상 첫 미국 외 개최인 스페인 팜플로나 2027 크로스핏 게임즈(7월 29일~8월 1일)와 워다팔루자·로그 인비테이셔널까지 공식 일정이 확인된 해외 대회를 함께 안내합니다.',
         ],
       },
       {
         heading: '국내 크로스핏 대회 및 ZoneX 리그',
         paragraphs: [
           '1:1 매치메이킹 리그인 존엑스(ZoneX)를 비롯해 팀오브포, 케이박스라이즈, 마키아, 배틀크루 등 국내 주요 크로스핏 대회의 시즌 일정과 공식 채널 정보를 제공합니다.',
+        ],
+      },
+    ],
+  },
+}
+
+export const MOVEMENTS_GUIDE: Record<Loc, { title: string; blocks: GuideBlock[] }> = {
+  en: {
+    title: 'How to use the CrossFit movement guide',
+    blocks: [
+      {
+        heading: 'What are CrossFit movement standards?',
+        paragraphs: [
+          'CrossFit movement standards define the clear start and finish positions of each repetition—such as hips below parallel on a squat or chin over the bar on a pull-up—so every workout is safe, repeatable, and comparable across gyms.',
+        ],
+      },
+      {
+        heading: 'RX vs. Scaling: how to choose your level',
+        items: [
+          'Start with technique and full range of motion before adding load or kipping speed.',
+          'Each movement page includes 3–4 scaling progressions (for example ring rows or banded pull-ups before kipping pull-ups) so beginners can preserve the intended workout stimulus.',
+          'Pair these guides with the WOD Library to see which benchmark workouts feature each movement.',
+        ],
+      },
+      {
+        heading: 'Frequently asked questions (FAQ)',
+        items: [
+          'Which CrossFit movements should beginners learn first? Master the air squat, deadlift, strict press, and ring row before progressing to dynamic movements like kipping pull-ups, double-unders, or Olympic lifts.',
+          'Why do common faults matter during a WOD? Fatigue breaks down posture first; knowing the top 2–3 faults for each lift helps you self-cue mid-workout and avoid preventable shoulder or lower-back strain.',
+          'How do I pick a barbell weight for WOD movements? Use our 1RM calculator to find 60–75% of your max for moderate-rep WODs, and scale down whenever bar speed drops or form breaks.',
+        ],
+      },
+    ],
+  },
+  ko: {
+    title: '크로스핏 무브먼트 가이드 활용법',
+    blocks: [
+      {
+        heading: '크로스핏 동작 기준(Movement Standards)이란?',
+        paragraphs: [
+          '크로스핏 동작 기준은 스쿼트에서 고관절이 무릎 아래로 내려가는 지점이나 풀업에서 턱이 바를 넘는 순간처럼, 1회 반복(1 Rep)이 인정되는 명확한 시작과 끝 자세를 뜻합니다. 기준을 지키면 부상을 줄이고 기록을 공정하게 비교할 수 있습니다.',
+        ],
+      },
+      {
+        heading: 'RX와 스케일링 선택 원칙',
+        items: [
+          '무게나 키핑 속도를 올리기 전에 정확한 자세와 전체 가동범위(Full ROM)를 먼저 익히세요.',
+          '각 동작 페이지마다 초급부터 RX까지 3~4단계 스케일링(예: 링 로우 → 밴드 풀업 → 키핑 풀업)이 정리되어 있어 WOD의 원래 자극을 유지하며 훈련할 수 있습니다.',
+          '각 동작 하단의 관련 WOD 목록으로 이동하면 해당 동작이 들어간 대표 벤치마크 WOD를 바로 도전할 수 있습니다.',
+        ],
+      },
+      {
+        heading: '자주 묻는 질문 (FAQ)',
+        items: [
+          '크로스핏 입문자는 어떤 동작부터 배워야 하나요? 에어 스쿼트, 데드리프트, 스트릭트 프레스, 링 로우처럼 기본 근력과 안정성을 만드는 동작을 먼저 익힌 뒤 더블언더·키핑 풀업·역도 동작으로 넘어가는 것이 안전합니다.',
+          'WOD 중에 흔한 실수를 미리 알아야 하는 이유는 무엇인가요? 피로가 쌓이면 허리 말림이나 조기 팔 굽힘 같은 습관이 바로 나타납니다. 핵심 실수 2~3가지를 알고 들어가면 스스로 자세를 교정해 어깨·허리 부상을 예방할 수 있습니다.',
+          '동작별 바벨 무게는 어떻게 정하나요? 1RM 계산기에서 본인 최대 중량의 60~75%를 참고해 WOD 반복 수에 맞게 조절하고, 자세가 무너지면 즉시 무게를 낮추는 것이 좋습니다.',
         ],
       },
     ],
