@@ -220,6 +220,7 @@ export default function CompetitionsPage() {
 
   const [tab, setTab] = useState<Tab>(() => (locale === 'en' ? 'hyrox' : 'major'))
   const [region, setRegion] = useState<RegionFilter>('all')
+  const [hyroxQuery, setHyroxQuery] = useState('')
   // 페이지는 빌드 시 미리 만들어진다. 첫 렌더는 빌드 시각(서버·브라우저 동일), 마운트 후 실제 오늘로 바꾼다.
   const [now, setNow] = useState<Date>(() =>
     process.env.NEXT_PUBLIC_BUILD_TIME ? new Date(process.env.NEXT_PUBLIC_BUILD_TIME) : scheduleReferenceDate(SCHEDULE_VERIFIED_AT),
@@ -278,9 +279,18 @@ export default function CompetitionsPage() {
     return acc
   }, {})
   const byTime = (a: { date: string }, b: { date: string }) => new Date(a.date).getTime() - new Date(b.date).getTime()
+  const normalizedHyroxQuery = hyroxQuery.trim().toLowerCase()
   const hyroxFiltered = HYROX_EVENTS
     .filter((e) => region === 'all' || e.region === region)
-    .map((e) => localizeEvent(e, locale))
+    .map((e) => ({ raw: e, loc: localizeEvent(e, locale), en: localizeEvent(e, 'en') }))
+    .filter(({ raw, loc, en }) => {
+      if (!normalizedHyroxQuery) return true
+      const haystack = [raw.name, raw.city, raw.country, raw.venue, loc.city, loc.country, en.city, en.country, en.venue]
+        .join(' ')
+        .toLowerCase()
+      return haystack.includes(normalizedHyroxQuery)
+    })
+    .map(({ loc }) => loc)
   // 예정된 대회는 가까운 순, 지난 대회는 맨 아래에 최근 순
   const sortedHyrox = [
     ...hyroxFiltered.filter((e) => !isEnded(e.date, e.endDate, now)).sort(byTime),
@@ -387,9 +397,45 @@ export default function CompetitionsPage() {
         {/* ── HYROX 탭 ───────────────────────────────────────────────────────── */}
         {tab === 'hyrox' && (
           <div>
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between mb-3">
               <p className="text-rx-muted text-sm">{t('hyroxCount', { count: sortedHyrox.length })}</p>
               <span className="badge bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs">{t('hyroxSeason')}</span>
+            </div>
+            <div className="relative mb-3">
+              <svg
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-rx-muted"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                value={hyroxQuery}
+                onChange={(e) => setHyroxQuery(e.target.value)}
+                placeholder={t('hyroxSearchPlaceholder')}
+                aria-label={t('hyroxSearchPlaceholder')}
+                className="input pl-10 pr-10 text-sm"
+              />
+              {hyroxQuery && (
+                <button
+                  type="button"
+                  onClick={() => setHyroxQuery('')}
+                  aria-label={t('hyroxClearSearch')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-rx-muted hover:text-white transition-colors"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              )}
             </div>
             <div className="flex gap-2 mb-4 overflow-x-auto pb-1">
               {REGION_ORDER.map((r) => (
@@ -405,6 +451,18 @@ export default function CompetitionsPage() {
               ))}
             </div>
             <div className="space-y-3">
+              {sortedHyrox.length === 0 && (
+                <div className="card text-center py-8">
+                  <p className="text-rx-muted text-sm mb-3">{t('hyroxNoResults')}</p>
+                  <button
+                    type="button"
+                    onClick={() => { setHyroxQuery(''); setRegion('all') }}
+                    className="btn-secondary text-xs px-4 py-2"
+                  >
+                    {t('hyroxClearSearch')}
+                  </button>
+                </div>
+              )}
               {sortedHyrox.map((event) => {
                 const ended = isEnded(event.date, event.endDate, now)
                 const dday = ended ? '종료' : ddayLabel(event.date, now)
