@@ -5,14 +5,14 @@
  */
 export const CONTENT_DATES: Record<string, string> = {
   '': '2026-11-24',
-  '/calculator': '2026-12-26',
+  '/calculator': '2026-12-28',
   '/calculator/1rm': '2026-10-15',
-  '/timer': '2026-12-26',
+  '/timer': '2026-12-28',
   '/wod': '2026-12-26',
   '/wod/log': '2026-10-14',
-  '/movements': '2026-10-20',
+  '/movements': '2026-12-28',
   '/map': '2026-12-26',
-  '/competitions': '2026-12-26',
+  '/competitions': '2026-12-28',
   '/about': '2026-10-14',
 }
 
@@ -20,4 +20,4 @@ export const CONTENT_DATES: Record<string, string> = {
 export const WOD_CONTENT_DATE = '2026-11-24'
 
 /** 무브먼트 상세 페이지의 마지막 수정일 */
-export const MOVEMENT_CONTENT_DATE = '2026-10-14'
+export const MOVEMENT_CONTENT_DATE = '2026-12-28'

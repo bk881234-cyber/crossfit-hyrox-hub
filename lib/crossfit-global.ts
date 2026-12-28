@@ -1,5 +1,5 @@
 /**
- * 해외 크로스핏 대회. 공식 사이트에서 일정이 확인된 것만 싣는다 (확인일 2026-12-01).
+ * 해외 크로스핏 대회. 공식 사이트에서 일정이 확인된 것만 싣는다 (확인일 2026-12-28).
  * 새 일정이 공식 발표되면 여기에 추가한다.
  */
 export type CrossfitGlobalCategory = 'official' | 'invitational'
@@ -31,6 +31,32 @@ export const CROSSFIT_GLOBAL_EVENTS: CrossfitGlobalEvent[] = [
     descKo: '등록 시작 1/7. 27.1 (2/17~22) · 27.2 (2/24~3/1) · 27.3 (3/3~8) 공개. 2027 시즌부터 와드 공개가 수요일(한국 목요일 새벽)로 앞당겨지고, 2인조 파트너 부문(Open Pairs)이 신설됩니다.',
     descEn: 'Registration opens Jan 7. Workouts 27.1 (Feb 17–22), 27.2 (Feb 24–Mar 1) and 27.3 (Mar 3–8). New for 2027: Wednesday releases and a 2-person Open Pairs division.',
     url: 'https://games.crossfit.com/open/schedule',
+  },
+  {
+    id: 'cf-quarterfinals-2027',
+    category: 'official',
+    name: '2027 크로스핏 쿼터파이널',
+    nameEn: '2027 CrossFit Quarterfinals',
+    date: '2027-03-15',
+    endDate: '2027-03-22',
+    place: '온라인 (오픈 상위 25% 진출)',
+    placeEn: 'Online (top 25% from the CrossFit Open)',
+    descKo: '오픈 개인전 및 에이지 그룹 상위 25% 선수가 소속 박스에서 치르는 온라인 예선 라운드. 세미파이널 진출권을 두고 경쟁합니다.',
+    descEn: 'Online competition window for the top 25% of Individual and Age-Group athletes from the Open, competing locally at affiliates for Semifinals spots.',
+    url: 'https://games.crossfit.com/competitions',
+  },
+  {
+    id: 'cf-games-2027',
+    category: 'official',
+    name: '2027 크로스핏 게임즈',
+    nameEn: '2027 CrossFit Games',
+    date: '2027-07-29',
+    endDate: '2027-08-01',
+    place: '스페인 팜플로나 · Navarra Arena',
+    placeEn: 'Pamplona, Spain · Navarra Arena',
+    descKo: '역사상 최초로 미국 외 지역에서 열리는 크로스핏 게임즈 개인전 파이널. 남녀 각 상위 40명의 엘리트가 세계 최강의 자리를 겨룹니다.',
+    descEn: 'The first Individual CrossFit Games ever held outside the United States, featuring the top 40 men and top 40 women at Navarra Arena.',
+    url: 'https://games.crossfit.com/games',
   },
   {
     id: 'wodapalooza-2027',

@@ -1,7 +1,7 @@
 import type { HyroxEvent, HyroxRegion } from './community-data'
 
 /**
- * HYROX 해외 대회 (공식 일정표 https://hyrox.com/find-my-race/ 기준, 2026-10-14 확인).
+ * HYROX 해외 대회 (공식 일정표 https://hyrox.com/find-my-race/ 기준, 2026-12-28 확인).
  * - 일정표에는 장소(venue)가 없어 날짜·도시만 싣는다. 장소를 추측해서 적지 않는다.
  * - 청소년 대회(Youngstars)는 제외했다.
  * - 한국 대회는 lib/community-data.ts 에서 따로 관리한다.
@@ -48,7 +48,7 @@ const COUNTRIES: Record<string, { en: string; ko: string; region: HyroxRegion }>
 
 const CITIES_KO: Record<string, string> = {
   'Abu Dhabi': '아부다비', Amsterdam: '암스테르담', Anaheim: '애너하임', Atlanta: '애틀랜타', Auckland: '오클랜드',
-  Bangkok: '방콕', Barcelona: '바르셀로나', Basel: '바젤', Bari: '바리', Bengaluru: '벵갈루루', Bilbao: '빌바오',
+  Bangkok: '방콕', Barcelona: '바르셀로나', Basel: '바젤', Bari: '바리', Bengaluru: '벵갈루루', Berlin: '베를린', Bilbao: '빌바오',
   Birmingham: '버밍엄', 'Buenos Aires': '부에노스아이레스', Budapest: '부다페스트', Brisbane: '브리즈번',
   Cairo: '카이로', 'Cancún': '칸쿤', 'Cape Town': '케이프타운', Cardiff: '카디프', Chicago: '시카고',
   Cologne: '쾰른', Copenhagen: '코펜하겐', Dallas: '댈러스', Denver: '덴버', Dubai: '두바이', Dublin: '더블린',
@@ -147,6 +147,7 @@ const ROWS: Row[] = [
   ['Monterrey', 'MX', '2027-04-16', '2027-04-18'],
   ['Ottawa', 'CA', '2027-04-21', '2027-04-25'],
   ['Atlanta', 'US', '2027-04-23', '2027-04-25'],
+  ['London', 'GB', '2027-04-24', '2027-05-02', 'HYROX London Olympia 2027'],
   ['Kraków', 'PL', '2027-05-07', '2027-05-09'],
   ['Minneapolis', 'US', '2027-05-07', '2027-05-09'],
   ['São Paulo', 'BR', '2027-05-08', '2027-05-09'],
@@ -154,6 +155,7 @@ const ROWS: Row[] = [
   ['San Diego', 'US', '2027-05-13', '2027-05-16'],
   ['Bengaluru', 'IN', '2027-05-19', '2027-05-23'],
   ['Cardiff', 'GB', '2027-05-20', '2027-05-29'],
+  ['Berlin', 'DE', '2027-05-21', '2027-05-30'],
   ['Portland', 'US', '2027-05-21', '2027-05-23'],
   ['Rimini', 'IT', '2027-05-27', '2027-05-30'],
   ['Riga', 'LV', '2027-05-28', '2027-05-30'],
